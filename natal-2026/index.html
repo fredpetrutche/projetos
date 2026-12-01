@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Manual de encomendas de Natal 2026 da Holy Cook (Campinas e Paulínia): treinamento da equipe, cardápio, prazos e dúvidas frequentes.">
+<title>Natal 2026 · Manual de Encomendas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+  /* Layout: abas (Briefing primeiro); dentro de cada aba, cards que abrem cards até o conteúdo; passo a passo vira fluxo de caixinhas. */
+  :root {
+    --bg: #F4F2EE; --surface: #FFFFFF; --ink: #1E1B18; --soft: #625B52; --faint: #9A9187;
+    --rule: #DDD7CE; --accent: #A3271F; --accent-bg: #F6E1DD;
+    --ok: #2E6B48; --ok-bg: #E3EEE6; --open: #8A5A0E; --open-bg: #F6EAD3;
+    --display: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+    --body: "IBM Plex Sans", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #15130F; --surface: #1E1B16; --ink: #EFEAE2; --soft: #A69E92; --faint: #756D62;
+      --rule: #34302A; --accent: #E5806F; --accent-bg: #3A1F1A;
+      --ok: #7CC198; --ok-bg: #1C2C22; --open: #E2B666; --open-bg: #33281A;
+      color-scheme: dark;
+    }
+  }
+  * { box-sizing: border-box; } body { margin: 0; } h1, h2, h3, p, ul, ol, table { margin: 0; }
+  body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.6; }
+  .wrap { max-width: 56rem; margin: 0 auto; padding-block: 2.5rem 5rem;
+          padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+          display: flex; flex-direction: column; gap: 1.75rem; }
+  header { display: flex; flex-direction: column; gap: .5rem; }
+  .eyebrow { font-family: var(--display); font-size: .7rem; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+  h1 { font-family: var(--display); font-size: clamp(1.6rem, 4vw, 2.2rem); font-weight: 600; line-height: 1.15; letter-spacing: -.02em; text-wrap: balance; }
+  .lede { color: var(--soft); max-width: 62ch; }
+  .voltar { font-family: var(--display); font-size: .68rem; letter-spacing: .11em; text-transform: uppercase;
+            color: var(--faint); text-decoration: none; display: inline-flex; align-items: center; gap: .45rem; align-self: flex-start; }
+  .voltar:hover { color: var(--accent); }
+  .voltar svg { width: .7rem; height: .7rem; stroke: currentColor; fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* Abas */
+  .abas { display: flex; gap: .25rem; border-bottom: 2px solid var(--ink); flex-wrap: wrap; }
+  .aba { font-family: var(--display); font-size: .74rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 600;
+         background: none; border: 0; color: var(--faint); padding: .6rem .9rem; cursor: pointer; border-radius: 4px 4px 0 0; }
+  .aba[aria-selected="true"] { background: var(--ink); color: var(--bg); }
+  .aba:hover:not([aria-selected="true"]) { color: var(--ink); }
+  .painel-aba { display: flex; flex-direction: column; gap: 1rem; }
+  .painel-aba[hidden] { display: none; }
+
+  /* Texto */
+  .prosa { color: var(--soft); max-width: 66ch; display: flex; flex-direction: column; gap: .6rem; }
+  .prosa strong, li strong, td strong { color: var(--ink); font-weight: 600; }
+  ul, ol { padding-left: 1.2rem; display: flex; flex-direction: column; gap: .3rem; color: var(--soft); font-size: .93rem; }
+  li::marker { color: var(--accent); }
+  h3.rot { font-family: var(--display); font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: var(--faint); font-weight: 600; }
+  table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+  th, td { text-align: left; padding: .45rem .6rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  th { font-family: var(--display); font-size: .66rem; letter-spacing: .1em; text-transform: uppercase; color: var(--faint); font-weight: 600; }
+  td.num { font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--ink); font-weight: 500; }
+  .tabela { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; overflow-x: auto; }
+
+  .resposta { background: var(--surface); border-left: 3px solid var(--accent); border-radius: 0 6px 6px 0; padding: .7rem .9rem; color: var(--ink); font-size: .93rem; white-space: pre-line; }
+  .resposta .t { display: block; font-family: var(--display); font-size: .62rem; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: .25rem; white-space: normal; }
+  .aviso { background: var(--accent-bg); border-radius: 6px; padding: .7rem .9rem; color: var(--ink); font-size: .92rem; }
+  .aberto-box { background: var(--open-bg); border-radius: 6px; padding: .8rem 1rem; display: flex; flex-direction: column; gap: .35rem; }
+  .aberto-box .t { font-family: var(--display); font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 600; color: var(--open); }
+  .aberto-box ul { color: var(--ink); }
+  .selo { font-family: var(--display); font-size: .6rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 600;
+          padding: .12rem .4rem; border-radius: 3px; white-space: nowrap; vertical-align: middle; }
+  .selo.aberto { background: var(--open-bg); color: var(--open); }
+  .selo.v25 { background: var(--open-bg); color: var(--open); }
+
+  /* Cards recursivos: cada .nivel tem uma .grade de botões e os .item-conteudo dela */
+  .nivel { display: flex; flex-direction: column; gap: .8rem; }
+  .grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr)); gap: .6rem; }
+  .card { text-align: left; background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: .8rem .9rem;
+          cursor: pointer; font: inherit; color: var(--ink); display: flex; flex-direction: column; gap: .25rem; }
+  .card:hover, .card:focus-visible { border-color: var(--accent); outline: none; }
+  .card[aria-expanded="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+  .card .n { font-weight: 600; font-size: .95rem; line-height: 1.3; }
+  .card .d { color: var(--soft); font-size: .82rem; line-height: 1.4; }
+  .item-conteudo { border-left: 2px solid var(--ink); padding: .2rem 0 .2rem 1rem; display: flex; flex-direction: column; gap: .8rem; }
+  .item-conteudo[hidden] { display: none; }
+
+  /* Fluxo de caixinhas */
+  .fluxo { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; }
+  .passo { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: .45rem .6rem; cursor: pointer;
+           font: inherit; font-size: .84rem; color: var(--ink); display: inline-flex; gap: .4rem; align-items: baseline; }
+  .passo .k { font-family: var(--display); font-size: .68rem; color: var(--accent); font-weight: 600; }
+  .passo:hover, .passo:focus-visible { border-color: var(--accent); outline: none; }
+  .passo[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .passo[aria-pressed="true"] .k { color: var(--bg); }
+  .seta { color: var(--faint); font-size: .9rem; }
+  .passo-detalhe { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: .9rem 1rem; display: flex; flex-direction: column; gap: .6rem; }
+  .passo-detalhe[hidden] { display: none; }
+  .passo-detalhe .tt { font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="voltar" href="../"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>Projetos</a>
+  <header>
+    <span class="eyebrow">Holy Cook · Campinas e Paulínia · treinamento da equipe</span>
+    <h1>Natal 2026: Manual de Encomendas</h1>
+    <p class="lede">Como as encomendas de Natal chegam, o que você faz com cada uma (do comprovante até a entrega) e as respostas para as dúvidas que aparecem no balcão e no WhatsApp.</p>
+  </header>
+
+  <nav class="abas" role="tablist">
+    <button class="aba" role="tab" data-tab="briefing" aria-selected="true">Briefing</button>
+    <button class="aba" role="tab" data-tab="treinamento" aria-selected="false">Treinamento</button>
+    <button class="aba" role="tab" data-tab="cardapio" aria-selected="false">Cardápio</button>
+    <button class="aba" role="tab" data-tab="faq" aria-selected="false">Dúvidas (FAQ)</button>
+  </nav>
+
+  <!-- ============ BRIEFING ============ -->
+  <section class="painel-aba" data-panel="briefing">
+    <div class="prosa">
+      <p><strong>Este Natal funciona diferente.</strong> Ninguém da equipe vai responder dúvida nem montar pedido no WhatsApp. O volume é grande demais para isso.</p>
+      <p>Quem atende no WhatsApp é a <strong>assistente virtual (bot)</strong>. Ela dá as boas-vindas, explica como funciona, responde as dúvidas básicas e manda o link do <strong>cardápio digital</strong>. No cardápio o cliente escolhe os produtos, a data e a forma de receber, e no final vê o valor do <strong>sinal de 30%</strong> e os dados do PIX. Depois ele manda o pedido e o comprovante no WhatsApp da loja.</p>
+      <p><strong>Seu trabalho começa quando o comprovante chega.</strong> Você confere o pagamento, lança na planilha, confirma com o cliente e cuida do pedido até ele sair da loja. Da planilha para frente, tudo é controle manual.</p>
+    </div>
+
+    <h3 class="rot">Datas que você precisa saber</h3>
+    <div class="tabela"><table>
+      <thead><tr><th>Data</th><th>O que acontece</th></tr></thead>
+      <tbody>
+        <tr><td class="num">27/11 (sex)</td><td>Começam as vendas: cookietone, tortas geladas, chocotone tradicional e fatia de chocotone.</td></tr>
+        <tr><td class="num">04/12 (sex)</td><td>Chegam o <strong>chocotone recheado</strong> (Brigadeiro, Kinder Bueno White, Nutella Crocante) e o <strong>Brownie Bite</strong>. Antes disso, não prometa esses produtos.</td></tr>
+        <tr><td class="num">Toda quarta</td><td>A loja faz o pedido à fábrica (02/12, 09/12 e 16/12). O pedido chega na <strong>sexta</strong> (04/12, 11/12 e 18/12).</td></tr>
+        <tr><td class="num">14/12 (seg)</td><td><strong>Último dia para o cliente encomendar.</strong> Depois disso, só se vende o que já está na loja.</td></tr>
+        <tr><td class="num">16/12 (qua)</td><td>Último pedido da loja à fábrica.</td></tr>
+        <tr><td class="num">18/12 (sex)</td><td>Chega a última remessa da fábrica. Daqui até o Natal não entra mais produto.</td></tr>
+        <tr><td class="num">24/12 (qui)</td><td>Véspera de Natal, o dia mais cheio de retiradas.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3 class="rot">As 3 regras que não podem falhar</h3>
+    <ul>
+      <li><strong>Sem comprovante conferido, não tem pedido.</strong> Abra o comprovante, confira o valor e se o PIX caiu de verdade.</li>
+      <li><strong>Sem produto garantido, não confirma.</strong> A encomenda só é aceita se o produto está na loja ou no próximo pedido à fábrica. Em 2024 a loja aceitou mais do que tinha (Ninho com Nutella chegou a faltar 40).</li>
+      <li><strong>Tudo que acontece com o pedido vai para a planilha.</strong> Pedido sem baixa de "ENTREGUE" é pedido perdido.</li>
+    </ul>
+
+    <h3 class="rot">Lojas</h3>
+    <div class="tabela"><table>
+      <thead><tr><th>Loja</th><th>Endereço</th><th>WhatsApp</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Campinas</strong></td><td>R. Cônego Nery, 463, Jardim Guanabara</td><td class="num">(19) 95871-5302</td></tr>
+        <tr><td><strong>Paulínia</strong></td><td>Av. José Paulino, 1615, Sala A, Pq. Irmãos Pedroso</td><td class="num">(19) 99007-2339</td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="aberto-box">
+      <span class="t">Em aberto: para o Fred decidir antes de treinar</span>
+      <ul>
+        <li>Desconto por quantidade, parcelamento, formas de pagamento do restante e horário de entrega: vieram do Natal passado (selo <span class="selo v25">regra 2025</span>). Continuam valendo?</li>
+        <li>Como calcular a taxa de entrega.</li>
+        <li>Peso da torta inteira (1,8 kg no cardápio PDF; 1,5 kg na página online) e do Brownie Bite (100 g no PDF; caixinha de 150 g na página online).</li>
+        <li>Troca de sabor ou de data depois do sinal pago, cancelamento e devolução do sinal.</li>
+        <li>Cliente que não aparece para retirar.</li>
+        <li>Horário da loja e das retiradas em 24/12.</li>
+        <li>Pedido montado no cardápio que não chega ao WhatsApp: como a loja fica sabendo dele (depende de como o cardápio vai registrar).</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ TREINAMENTO ============ -->
+  <section class="painel-aba" data-panel="treinamento" hidden>
+    <p class="prosa">Comece pelos dois primeiros cards: eles mostram o caminho inteiro do pedido. Os outros são para consultar.</p>
+    <div class="nivel">
+      <div class="grade">
+        <button class="card" data-item="chega"><span class="n">Como o pedido chega</span><span class="d">Do primeiro "oi" no WhatsApp até o comprovante na sua mão.</span></button>
+        <button class="card" data-item="passo"><span class="n">Do comprovante à entrega</span><span class="d">O que você faz, passo a passo, com cada pedido.</span></button>
+        <button class="card" data-item="whats"><span class="n">Regras do WhatsApp</span><span class="d">Como responder sem deixar ninguém esquecido.</span></button>
+        <button class="card" data-item="nomes"><span class="n">Nomes parecidos</span><span class="d">Os sabores que existem em mais de um produto.</span></button>
+        <button class="card" data-item="prazos"><span class="n">Estoque e prazos</span><span class="d">Quando dá para aceitar uma encomenda.</span></button>
+        <button class="card" data-item="armaz"><span class="n">Armazenamento e preparo</span><span class="d">Onde fica cada produto e como sai para o cliente.</span></button>
+        <button class="card" data-item="planilha"><span class="n">A planilha</span><span class="d">Como lançar, as colunas e os status.</span></button>
+        <button class="card" data-item="sumiu"><span class="n">Pedido que não chegou</span><span class="d">Quando o cliente montou o pedido e não mandou no WhatsApp.</span></button>
+      </div>
+
+      <div class="item-conteudo" data-conteudo="chega" hidden>
+        <p class="prosa">Toque em cada caixinha para ver o detalhe.</p>
+        <div class="fluxo-bloco">
+          <div class="fluxo">
+            <button class="passo" data-d="c1"><span class="k">1</span>Cliente chama</button><span class="seta">→</span>
+            <button class="passo" data-d="c2"><span class="k">2</span>Bot atende</button><span class="seta">→</span>
+            <button class="passo" data-d="c3"><span class="k">3</span>Cardápio digital</button><span class="seta">→</span>
+            <button class="passo" data-d="c4"><span class="k">4</span>Paga o sinal</button><span class="seta">→</span>
+            <button class="passo" data-d="c5"><span class="k">5</span>Manda no WhatsApp</button><span class="seta">→</span>
+            <button class="passo" data-d="c6"><span class="k">6</span>Você assume</button>
+          </div>
+          <div class="passo-detalhe" hidden></div>
+          <template data-d="c1"><p class="tt">O cliente chama a loja no WhatsApp</p><p class="prosa">Pode ser para pedir, para perguntar preço ou só para ver o cardápio. Neste momento ninguém da equipe responde.</p></template>
+          <template data-d="c2"><p class="tt">A assistente virtual atende</p><p class="prosa">O bot dá boas-vindas, explica como funciona a encomenda e responde as dúvidas básicas (preço, peso, prazo, retirada). Para fazer o pedido, ele manda o link do cardápio digital.</p></template>
+          <template data-d="c3"><p class="tt">O cliente monta o pedido no cardápio digital</p><p class="prosa">Escolhe os produtos e as quantidades, a data, se é retirada ou entrega, e coloca nome e telefone. O cardápio não recebe pagamento.</p></template>
+          <template data-d="c4"><p class="tt">O cliente paga o sinal de 30% no PIX</p><p class="prosa">No final, o cardápio mostra o valor do sinal (30% do total) e os dados do PIX da loja.</p></template>
+          <template data-d="c5"><p class="tt">O cliente manda o pedido e o comprovante no WhatsApp</p><p class="prosa">Um botão no final do cardápio abre o WhatsApp da loja com o pedido já escrito. O cliente envia essa mensagem e o comprovante do PIX.</p></template>
+          <template data-d="c6"><p class="tt">Daqui em diante é com você</p><p class="prosa">Conferir, lançar, confirmar e acompanhar até a entrega. Veja o card <strong>Do comprovante à entrega</strong>.</p></template>
+        </div>
+      </div>
+
+      <div class="item-conteudo" data-conteudo="passo" hidden>
+        <p class="prosa">Toque em cada caixinha para ver o detalhe.</p>
+        <div class="fluxo-bloco">
+          <div class="fluxo">
+            <button class="passo" data-d="p1"><span class="k">1</span>Etiqueta Natal</button><span class="seta">→</span>
+            <button class="passo" data-d="p2"><span class="k">2</span>Confere o pedido</button><span class="seta">→</span>
+            <button class="passo" data-d="p3"><span class="k">3</span>Confere o comprovante</button><span class="seta">→</span>
+            <button class="passo" data-d="p4"><span class="k">4</span>Tem produto?</button><span class="seta">→</span>
+            <button class="passo" data-d="p5"><span class="k">5</span>Lança na planilha</button><span class="seta">→</span>
+            <button class="passo" data-d="p6"><span class="k">6</span>Confirma ao cliente</button><span class="seta">→</span>
+            <button class="passo" data-d="p7"><span class="k">7</span>Véspera</button><span class="seta">→</span>
+            <button class="passo" data-d="p8"><span class="k">8</span>Prepara o pedido</button><span class="seta">→</span>
+            <button class="passo" data-d="p9"><span class="k">9</span>Retirada ou entrega</button><span class="seta">→</span>
+            <button class="passo" data-d="p10"><span class="k">10</span>Dá baixa</button>
+          </div>
+          <div class="passo-detalhe" hidden></div>
+          <template data-d="p1"><p class="tt">Marque a conversa com a etiqueta vermelha "Natal"</p><p class="prosa">Toda conversa de Natal leva a etiqueta. É assim que você acha os pedidos depois.</p></template>
+          <template data-d="p2"><p class="tt">Confira o pedido</p><ul>
+            <li>Leia a conversa inteira do cliente, não só a última mensagem. Ele pode ter mudado ou acrescentado algo.</li>
+            <li>Confira se cada item diz o <strong>produto e o sabor</strong>. "Pistache" sozinho não é pedido: é cookietone? Ver card <strong>Nomes parecidos</strong>.</li>
+            <li>Confira a data: até 24/12 e, se for chocotone recheado ou Brownie Bite, a partir de 04/12.</li>
+            <li>Se for entrega, confira se veio o endereço completo: rua, número, bairro e CEP.</li></ul></template>
+          <template data-d="p3"><p class="tt">Confira o comprovante</p><ul>
+            <li><strong>Sempre abra o comprovante.</strong> Não confie na miniatura.</li>
+            <li>Confira se o valor é de pelo menos 30% do total do pedido.</li>
+            <li>Confira se o PIX caiu na conta da loja.</li>
+            <li>Se o comprovante parecer estranho ou o valor não bater, <strong>não confirme</strong> e chame o líder.</li></ul></template>
+          <template data-d="p4"><p class="tt">Tem produto para esse pedido?</p><p class="prosa">Olhe o estoque da loja e o que vem no próximo pedido à fábrica (card <strong>Estoque e prazos</strong>). Se não houver produto garantido para a data, não confirme e fale com o líder antes de responder ao cliente.</p></template>
+          <template data-d="p5"><p class="tt">Lance na planilha</p><p class="prosa">Uma linha por item, todas as colunas preenchidas, status <strong>PEDIDO FEITO</strong>. Antes de passar para o próximo cliente, confira linha por linha com a mensagem do pedido. Ver card <strong>A planilha</strong>.</p></template>
+          <template data-d="p6"><p class="tt">Mande a confirmação ao cliente</p><p class="prosa">Só depois do sinal conferido. Use o atalho <strong>/confirmadoNatal</strong> preenchido com os dados do pedido.</p>
+            <div class="resposta"><span class="t">Mensagem de confirmação</span>✅ Pedido Confirmado · Natal da Holy
+- Nome:
+- (  ) Entrega  OU  (  ) Retirada
+- Data e horário (faixa):
+- Itens e quantidade:
+- Valor total:      Sinal pago:      Falta pagar:
+
+Agradecemos a preferência e desejamos um doce Natal a você e sua família 😊🤎🍪</div></template>
+          <template data-d="p7"><p class="tt">Um dia antes da data</p><ul>
+            <li><strong>Entrega:</strong> mande mensagem pedindo o restante do pagamento. O produto só sai da loja com tudo pago.</li>
+            <li><strong>Torta inteira:</strong> confira se ela está no freezer e programe a hora de passar para a geladeira (4 horas antes da retirada ou entrega).</li>
+            <li>Separe a lista de pedidos do dia seguinte na planilha.</li></ul></template>
+          <template data-d="p8"><p class="tt">Prepare o pedido</p><ul>
+            <li><strong>Torta:</strong> passa do freezer para a geladeira 4 horas antes, decora na loja e vai na caixa de torta. Nunca entregue congelada.</li>
+            <li><strong>Cookietone:</strong> asse no dia (16 minutos) e coloque na caixinha de cookietone.</li>
+            <li><strong>Chocotone inteiro:</strong> continua no saquinho plástico e vai dentro da caixa de chocotone.</li>
+            <li>Identifique o pedido com o nome do cliente e confira item por item com a planilha.</li></ul><p class="prosa">Detalhes de cada produto no card <strong>Armazenamento e preparo</strong>.</p></template>
+          <template data-d="p9"><p class="tt">Retirada ou entrega</p><ul>
+            <li><strong>Retirada:</strong> receba o restante antes de entregar a sacola.</li>
+            <li><strong>Entrega:</strong> só sai pago. Programe a saída para o pedido <strong>chegar</strong> dentro da faixa combinada. Não saia da loja no horário em que era para chegar.</li></ul></template>
+          <template data-d="p10"><p class="tt">Dê baixa na planilha</p><p class="prosa">Assim que o pedido sai, mude o status de todas as linhas dele para <strong>ENTREGUE</strong> e atualize "valor já pago" e "valor que falta" (que fica R$ 0). Em 2024, 7 pedidos ficaram como "PEDIDO FEITO" para sempre.</p></template>
+        </div>
+      </div>
+
+      <div class="item-conteudo" data-conteudo="whats" hidden>
+        <ul>
+          <li><strong>Responda primeiro quem está esperando há mais tempo.</strong> Vá do horário mais antigo para o mais novo.</li>
+          <li><strong>Nunca abra uma mensagem e deixe sem responder.</strong> Antes de sair da conversa, confira se a última mensagem é da loja.</li>
+          <li>Use os atalhos para ganhar tempo, mas <strong>nunca mande o atalho solto</strong>: cumprimente, use o nome do cliente e responda o que ele perguntou.</li>
+          <li><strong>Horário sempre em faixa</strong>, nunca hora exata: "entre 14h e 15h", e não "às 14h".</li>
+          <li>Na dúvida sobre o que o cliente quer, <strong>pergunte</strong>. Nunca adivinhe.</li>
+          <li>Não monte pedido pelo WhatsApp. Quem quer encomendar recebe o link do cardápio digital.</li>
+        </ul>
+      </div>
+
+      <div class="item-conteudo" data-conteudo="nomes" hidden>
+        <p class="prosa">Neste Natal, vários sabores aparecem em mais de um produto. <strong>Se o cliente disser só o sabor, confirme o produto.</strong></p>
+        <div class="tabela"><table>
+          <thead><tr><th>O cliente fala</th><th>Pode ser</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Brigadeiro</strong></td><td>Cookietone Brigadeiro · Chocotone Brigadeiro de Panela · Fatia de chocotone com Brigadeiro</td></tr>
+            <tr><td><strong>Kinder</strong></td><td>Cookietone Kinder com Nutella · Chocotone Kinder Bueno White · Fatia de chocotone com Kinder Bueno White</td></tr>
+            <tr><td><strong>Nutella</strong></td><td>Cookietone Ninho com Nutella · Cookietone Kinder com Nutella · Chocotone Nutella Crocante · Fatia com Nutella Crocante</td></tr>
+            <tr><td><strong>Cookie</strong></td><td>Cookie normal da loja · Cookietone (o de Natal)</td></tr>
+            <tr><td><strong>Torta</strong></td><td>Torta inteira (encomenda) · Fatia de torta (pronta entrega)</td></tr>
+            <tr><td><strong>Chocotone</strong></td><td>Chocotone inteiro (~900 g) · Fatia de chocotone (feita na hora, na loja)</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+
+      <div class="item-conteudo" data-conteudo="prazos" hidden>
+        <div class="prosa">
+          <p>A fábrica só entrega <strong>uma vez por semana</strong>: a loja pede na quarta e recebe na sexta. Por isso a encomenda depende do que a loja tem e do que vai chegar.</p>
+        </div>
+        <ul>
+          <li><strong>Antes de confirmar</strong>, veja se o produto está no estoque da loja ou entra no próximo pedido à fábrica para chegar antes da data do cliente.</li>
+          <li><strong>Antes de fazer o pedido de quarta</strong>, o líder soma as encomendas da planilha da semana seguinte e pede o que falta. <span class="selo aberto">proposta</span></li>
+          <li><strong>Até 14/12</strong> o cliente pode encomendar. Depois disso, só se vende o que já está na loja.</li>
+          <li><strong>Depois de 18/12</strong> não chega mais nada da fábrica. A partir daí, cada encomenda nova ou venda de balcão sai do mesmo estoque.</li>
+          <li>Chocotone recheado e Brownie Bite só existem a partir de <strong>04/12</strong>.</li>
+          <li>Cookietone vem em pacote de <strong>6 unidades</strong> cruas. Uma encomenda de 4 consome um pacote quase inteiro.</li>
+        </ul>
+      </div>
+
+      <div class="item-conteudo" data-conteudo="armaz" hidden>
+        <div class="nivel">
+          <div class="grade">
+            <button class="card" data-item="a-torta"><span class="n">Torta gelada</span><span class="d">Freezer, 4 h na geladeira, decora na loja.</span></button>
+            <button class="card" data-item="a-cookietone"><span class="n">Cookietone</span><span class="d">Chega cru, assa 16 min.</span></button>
+            <button class="card" data-item="a-chocotone"><span class="n">Chocotone inteiro</span><span class="d">Nunca fora do saquinho.</span></button>
+            <button class="card" data-item="a-fatia"><span class="n">Fatia de chocotone</span><span class="d">Na chapa, na hora.</span></button>
+            <button class="card" data-item="a-brownie"><span class="n">Brownie Bite</span><span class="d">Porciona e guarda na geladeira.</span></button>
+          </div>
+          <div class="item-conteudo" data-conteudo="a-torta" hidden><ul>
+            <li><strong>Guarda:</strong> no freezer, na embalagem plástica em que chega.</li>
+            <li><strong>Antes de entregar:</strong> passa para a geladeira <strong>4 horas antes</strong>. Nunca sirva nem entregue congelada.</li>
+            <li><strong>Decoração na loja:</strong> Caramelo Salgado leva flor de sal; Limão com Blueberry leva mini suspiro; Brownie com Maracujá leva a redução de maracujá que vem da fábrica.</li>
+            <li><strong>Inteira:</strong> vai na caixa oficial de torta.</li>
+            <li><strong>Fatia:</strong> a torta fica já cortada na geladeira, pronta para vender. No consumo na loja, serve no prato.</li></ul></div>
+          <div class="item-conteudo" data-conteudo="a-cookietone" hidden><ul>
+            <li><strong>Chega:</strong> cru, em pacote de 6. Guarda igual ao cookie.</li>
+            <li><strong>Assa:</strong> na forma de papel, no berço, <strong>16 minutos</strong>.</li>
+            <li><strong>Kinder com Nutella:</strong> coloca 1 barrinha de Kinder.</li>
+            <li><strong>Red Velvet:</strong> assim que sai do forno, coloca as frutas vermelhas (cerca de 15 g, o mesmo recheio do cookie Red Velvet).</li>
+            <li><strong>Entrega:</strong> na caixinha de cookietone.</li></ul></div>
+          <div class="item-conteudo" data-conteudo="a-chocotone" hidden><ul>
+            <li><strong>Nunca fica exposto fora do saquinho</strong>: endurece e resseca.</li>
+            <li>Para vender inteiro, vai <strong>dentro do saquinho</strong> na caixa de chocotone.</li>
+            <li>Tradicional desde 27/11; recheados (Brigadeiro, Kinder Bueno White, Nutella Crocante) a partir de 04/12.</li></ul></div>
+          <div class="item-conteudo" data-conteudo="a-fatia" hidden><ul>
+            <li>Corta o chocotone tradicional em <strong>8 fatias</strong>.</li>
+            <li>Passa um pouco de manteiga na chapa e tosta a fatia.</li>
+            <li>O cliente escolhe o recheio (30 g, no potinho de molho).</li>
+            <li>Entrega na barquinha com a fatia, o potinho e o sorvete, se ele pediu.</li>
+            <li>Se for congelar o chocotone, teste antes com uma fatia: tira do freezer, micro-ondas e depois chapa.</li></ul></div>
+          <div class="item-conteudo" data-conteudo="a-brownie" hidden><ul>
+            <li>Chega pronto, em pacote de 1 kg.</li>
+            <li>Porciona e guarda na geladeira.</li>
+            <li>Entrega no saquinho de brownie ou na caixinha de cookietone.</li>
+            <li>Disponível a partir de 04/12.</li></ul></div>
+        </div>
+      </div>
+
+      <div class="item-conteudo" data-conteudo="planilha" hidden>
+        <div class="prosa"><p>Uma aba por semana. <strong>Uma linha por item</strong>: quando o pedido tem 3 produtos, o primeiro vem com todos os dados do cliente e os outros dois só com produto e quantidade, logo embaixo.</p></div>
+        <div class="tabela"><table>
+          <thead><tr><th>Coluna</th><th>Como preencher</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Encomendado dia</strong></td><td>Dia em que o sinal foi conferido.</td></tr>
+            <tr><td><strong>Cliente</strong></td><td>Nome e sobrenome.</td></tr>
+            <tr><td><strong>Produto</strong></td><td>Produto + sabor, sempre os dois: "Cookietone Pistache", "Torta Caramelo Salgado".</td></tr>
+            <tr><td><strong>Qtd</strong></td><td>Quantidade daquele item.</td></tr>
+            <tr><td><strong>Entrega ou retirada</strong></td><td>Uma das duas.</td></tr>
+            <tr><td><strong>Data</strong></td><td>Data da entrega ou retirada.</td></tr>
+            <tr><td><strong>Horário</strong></td><td>A faixa combinada: "14h–15h".</td></tr>
+            <tr><td><strong>Frete</strong></td><td>Taxa de entrega (0 na retirada).</td></tr>
+            <tr><td><strong>Valor total</strong></td><td>Total do pedido, com frete.</td></tr>
+            <tr><td><strong>Forma de pagamento</strong></td><td>Como foi pago o sinal (e depois o restante). Não deixe em branco: em 2024 ficou vazia nas semanas de pico.</td></tr>
+            <tr><td><strong>Valor já pago</strong></td><td>Sinal recebido; atualize quando receber o restante.</td></tr>
+            <tr><td><strong>Valor que falta</strong></td><td>Total menos o que já foi pago.</td></tr>
+            <tr><td><strong>WhatsApp</strong></td><td>Com DDD.</td></tr>
+            <tr><td><strong>Status</strong></td><td><strong>PEDIDO FEITO</strong> quando lança · <strong>ENTREGUE</strong> quando sai da loja.</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+
+      <div class="item-conteudo" data-conteudo="sumiu" hidden>
+        <div class="prosa"><p>Às vezes o cliente monta o pedido no cardápio e não aperta o botão do WhatsApp. Nesse caso, <strong>a loja chama o cliente</strong>.</p></div>
+        <ul>
+          <li><strong>Uma mensagem por cliente, uma de cada vez</strong>, com o nome dele e o pedido que ele montou. Nunca a mesma mensagem copiada para vários números em sequência.</li>
+          <li>Só chame quem deixou o telefone no pedido. Nunca mande para lista de contatos.</li>
+          <li>Se o cliente não responder, <strong>não insista</strong> com uma segunda mensagem no mesmo dia.</li>
+        </ul>
+        <div class="aviso">Por quê: o WhatsApp bloqueia o número da loja quando muita gente denuncia ou bloqueia, ou quando a mesma mensagem é mandada para muitos números em pouco tempo. Sem o número, a loja para de receber todos os pedidos de Natal.</div>
+        <div class="aberto-box"><span class="t">Em aberto</span><ul><li>Como a loja fica sabendo do pedido que não chegou: depende de como o cardápio digital vai registrar os pedidos.</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CARDÁPIO ============ -->
+  <section class="painel-aba" data-panel="cardapio" hidden>
+    <p class="prosa">Preços de Campinas e Paulínia. São estes que valem, não os do material da franquia.</p>
+    <div class="nivel">
+      <div class="grade">
+        <button class="card" data-item="m-cookietone"><span class="n">Cookietone</span><span class="d">6 sabores · R$ 25,90 a 35,90</span></button>
+        <button class="card" data-item="m-chocotone"><span class="n">Chocotone inteiro</span><span class="d">4 sabores · R$ 59,90 a 89,90</span></button>
+        <button class="card" data-item="m-fatia"><span class="n">Fatia de chocotone</span><span class="d">Na hora, na loja · R$ 18,90 a 20,90</span></button>
+        <button class="card" data-item="m-torta"><span class="n">Torta gelada</span><span class="d">3 sabores · inteira ou fatia</span></button>
+        <button class="card" data-item="m-brownie"><span class="n">Brownie Bite</span><span class="d">R$ 22,90 · a partir de 04/12</span></button>
+      </div>
+      <div class="item-conteudo" data-conteudo="m-cookietone" hidden>
+        <p class="prosa">Massa de cookie com sabor de panetone e muito recheio. <strong>180 a 200 g.</strong> Vai na caixinha de cookietone.</p>
+        <div class="tabela"><table><tbody>
+          <tr><td>Brigadeiro</td><td class="num">R$ 25,90</td></tr>
+          <tr><td>Red Velvet</td><td class="num">R$ 25,90</td></tr>
+          <tr><td>Ninho com Nutella</td><td class="num">R$ 27,90</td></tr>
+          <tr><td>Duo</td><td class="num">R$ 27,90</td></tr>
+          <tr><td>Kinder com Nutella</td><td class="num">R$ 29,90</td></tr>
+          <tr><td>Pistache</td><td class="num">R$ 35,90</td></tr>
+        </tbody></table></div>
+      </div>
+      <div class="item-conteudo" data-conteudo="m-chocotone" hidden>
+        <p class="prosa">Massa de panetone com pedaços de cookie e muito recheio. <strong>Cerca de 900 g.</strong> Vai na caixa de chocotone.</p>
+        <div class="tabela"><table><tbody>
+          <tr><td>Tradicional</td><td class="num">R$ 59,90</td></tr>
+          <tr><td>Brigadeiro de Panela <span class="selo aberto">a partir de 04/12</span></td><td class="num">R$ 79,90</td></tr>
+          <tr><td>Kinder Bueno White <span class="selo aberto">a partir de 04/12</span></td><td class="num">R$ 89,90</td></tr>
+          <tr><td>Nutella Crocante <span class="selo aberto">a partir de 04/12</span></td><td class="num">R$ 89,90</td></tr>
+        </tbody></table></div>
+      </div>
+      <div class="item-conteudo" data-conteudo="m-fatia" hidden>
+        <p class="prosa">Fatia de chocotone tostada na chapa com flor de sal, servida na hora com o recheio no potinho.</p>
+        <div class="tabela"><table><tbody>
+          <tr><td>Com Nutella Crocante</td><td class="num">R$ 18,90</td></tr>
+          <tr><td>Com Brigadeiro de Panela</td><td class="num">R$ 18,90</td></tr>
+          <tr><td>Com Kinder Bueno White</td><td class="num">R$ 20,90</td></tr>
+          <tr><td>Adicional de sorvete</td><td class="num">+ R$ 6,00</td></tr>
+        </tbody></table></div>
+      </div>
+      <div class="item-conteudo" data-conteudo="m-torta" hidden>
+        <p class="prosa">Massinha crocante e recheio cremoso. A inteira serve até 8 pedaços generosos; peso aproximado de 1,8 kg <span class="selo aberto">peso a confirmar</span>. A fatia tem cerca de 200 g e fica a pronta entrega, para o cliente provar antes de encomendar.</p>
+        <div class="tabela"><table>
+          <thead><tr><th>Sabor</th><th>Inteira</th><th>Fatia</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Caramelo Salgado com Chocolate</strong><br>Caramelo salgado cremoso, creme de chocolate meio amargo, ganache e flor de sal.</td><td class="num">R$ 159,90</td><td class="num">R$ 22,90</td></tr>
+            <tr><td><strong>Brownie com Maracujá</strong><br>Creme de maracujá da fruta, brownie da Holy, ganache meio amargo e redução de maracujá.</td><td class="num">R$ 159,90</td><td class="num">R$ 22,90</td></tr>
+            <tr><td><strong>Limão com Blueberry</strong><br>Geleia de blueberry feita na Holy, ganache de limão siciliano e suspiros.</td><td class="num">R$ 169,90</td><td class="num">R$ 22,90</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <div class="item-conteudo" data-conteudo="m-brownie" hidden>
+        <p class="prosa">Mini brownie banhado em chocolate e finalizado com flor de sal. <strong>R$ 22,90</strong>, cerca de 100 g <span class="selo aberto">peso a confirmar</span>. A partir de 04/12.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="painel-aba" data-panel="faq" hidden>
+    <p class="prosa">Respostas para consultar. As do cliente vêm com a mensagem pronta; as da loja dizem o que fazer.</p>
+    <div class="nivel">
+      <div class="grade">
+        <button class="card" data-item="f-pedido"><span class="n">Encomenda</span><span class="d">Como pedir, até quando, prazo.</span></button>
+        <button class="card" data-item="f-pag"><span class="n">Pagamento</span><span class="d">Sinal, restante, parcelamento, desconto.</span></button>
+        <button class="card" data-item="f-entrega"><span class="n">Retirada e entrega</span><span class="d">Onde, quando, taxa.</span></button>
+        <button class="card" data-item="f-produto"><span class="n">Produtos</span><span class="d">Peso, embalagem, pronta entrega.</span></button>
+        <button class="card" data-item="f-loja"><span class="n">Situações da loja</span><span class="d">O que fazer quando algo sai do roteiro.</span></button>
+      </div>
+
+      <!-- Encomenda -->
+      <div class="item-conteudo" data-conteudo="f-pedido" hidden>
+        <div class="nivel">
+          <div class="grade">
+            <button class="card" data-item="q-como"><span class="n">Como faço para encomendar?</span></button>
+            <button class="card" data-item="q-ate"><span class="n">Até quando posso encomendar?</span></button>
+            <button class="card" data-item="q-antec"><span class="n">Com quanta antecedência?</span></button>
+            <button class="card" data-item="q-antes4"><span class="n">Quero chocotone recheado ou Brownie Bite agora</span></button>
+            <button class="card" data-item="q-troca"><span class="n">Posso trocar ou cancelar?</span></button>
+          </div>
+          <div class="item-conteudo" data-conteudo="q-como" hidden><div class="resposta"><span class="t">Resposta pronta</span>Oiii! Tudo bem? 🎄 Para encomendar é só montar o seu pedido no nosso cardápio de Natal: [link do cardápio]
+Lá você escolhe os produtos, a data e se prefere retirar ou receber em casa. No final aparece o valor do sinal (30%) e o nosso PIX. Depois é só mandar o comprovante aqui que a gente confirma o seu pedido 🫶</div></div>
+          <div class="item-conteudo" data-conteudo="q-ate" hidden><div class="resposta"><span class="t">Resposta pronta</span>As encomendas de Natal vão até o dia 14/12 ☺️ Depois disso, dá para comprar o que estiver disponível na loja, por ordem de chegada.</div></div>
+          <div class="item-conteudo" data-conteudo="q-antec" hidden><div class="resposta"><span class="t">Resposta pronta</span>Depende da quantidade! Poucas unidades geralmente a gente tem na loja. Para quantidades maiores, me fala quantos, quais sabores e para qual data, que eu te digo certinho ☺️</div><p class="prosa">Antes de prometer uma data para quantidade maior, confira o card <strong>Estoque e prazos</strong> (aba Treinamento) e fale com o líder.</p></div>
+          <div class="item-conteudo" data-conteudo="q-antes4" hidden><div class="resposta"><span class="t">Resposta pronta</span>Os chocotones recheados e o Brownie Bite chegam na loja a partir do dia 04/12 😍 Você já pode encomendar para retirar ou receber a partir dessa data!</div></div>
+          <div class="item-conteudo" data-conteudo="q-troca" hidden><div class="aberto-box"><span class="t">Em aberto</span><ul><li>Ainda não há regra para troca de sabor ou de data depois do sinal pago, nem para cancelamento e devolução do sinal. Até a regra sair: <strong>não prometa nada</strong> e passe para o líder.</li></ul></div></div>
+        </div>
+      </div>
+
+      <!-- Pagamento -->
+      <div class="item-conteudo" data-conteudo="f-pag" hidden>
+        <div class="nivel">
+          <div class="grade">
+            <button class="card" data-item="q-sinal"><span class="n">Preciso pagar adiantado?</span></button>
+            <button class="card" data-item="q-formas"><span class="n">Quais as formas de pagamento?</span></button>
+            <button class="card" data-item="q-parc"><span class="n">Posso parcelar?</span></button>
+            <button class="card" data-item="q-desc"><span class="n">Tem desconto para mais unidades?</span></button>
+          </div>
+          <div class="item-conteudo" data-conteudo="q-sinal" hidden><div class="resposta"><span class="t">Resposta pronta</span>Para todas as encomendas pedimos 30% do valor adiantado, no PIX, tudo bem? ☺️ O restante você paga na retirada ou, se for entrega, até o dia anterior.</div></div>
+          <div class="item-conteudo" data-conteudo="q-formas" hidden><p class="prosa"><span class="selo v25">regra 2025 · confirmar</span></p><div class="resposta"><span class="t">Resposta pronta</span>O sinal é pago no PIX. O restante, na loja, pode ser no PIX, crédito, débito ou dinheiro ☺️</div></div>
+          <div class="item-conteudo" data-conteudo="q-parc" hidden><p class="prosa"><span class="selo v25">regra 2025 · confirmar</span></p><div class="resposta"><span class="t">Resposta pronta</span>Conseguimos parcelar compras acima de R$ 150 em até 3x sem juros no crédito ☺️</div></div>
+          <div class="item-conteudo" data-conteudo="q-desc" hidden><p class="prosa"><span class="selo v25">regra 2025 · confirmar</span></p><div class="resposta"><span class="t">Resposta pronta</span>Nossos descontos são a partir de 10 unidades ☺️
+10 a 20 unidades: 5% de desconto
+21 unidades ou mais: 10% de desconto</div></div>
+        </div>
+      </div>
+
+      <!-- Retirada e entrega -->
+      <div class="item-conteudo" data-conteudo="f-entrega" hidden>
+        <div class="nivel">
+          <div class="grade">
+            <button class="card" data-item="q-entregam"><span class="n">Vocês entregam?</span></button>
+            <button class="card" data-item="q-horario"><span class="n">Em que horário?</span></button>
+            <button class="card" data-item="q-onde"><span class="n">Onde eu retiro?</span></button>
+            <button class="card" data-item="q-24"><span class="n">Posso retirar no dia 24?</span></button>
+          </div>
+          <div class="item-conteudo" data-conteudo="q-entregam" hidden><div class="resposta"><span class="t">Resposta pronta</span>Siim! Só passar o endereço (rua, número, bairro e CEP) que calculo a taxinha pra você 😄</div><div class="aberto-box"><span class="t">Em aberto</span><ul><li>Como calcular a taxa de entrega.</li></ul></div></div>
+          <div class="item-conteudo" data-conteudo="q-horario" hidden><p class="prosa"><span class="selo v25">regra 2025 · confirmar</span></p><div class="resposta"><span class="t">Resposta pronta</span>Entregas e retiradas de segunda a sábado, entre 13h e 18h ⏰ A gente combina uma faixa de horário com você, tipo entre 14h e 15h.</div></div>
+          <div class="item-conteudo" data-conteudo="q-onde" hidden><div class="tabela"><table><tbody>
+            <tr><td><strong>Campinas</strong></td><td>R. Cônego Nery, 463, Jardim Guanabara</td></tr>
+            <tr><td><strong>Paulínia</strong></td><td>Av. José Paulino, 1615, Sala A, Pq. Irmãos Pedroso</td></tr></tbody></table></div></div>
+          <div class="item-conteudo" data-conteudo="q-24" hidden><div class="aberto-box"><span class="t">Em aberto</span><ul><li>Horário da loja e das retiradas em 24/12.</li></ul></div></div>
+        </div>
+      </div>
+
+      <!-- Produtos -->
+      <div class="item-conteudo" data-conteudo="f-produto" hidden>
+        <div class="nivel">
+          <div class="grade">
+            <button class="card" data-item="q-peso"><span class="n">Qual o tamanho de cada um?</span></button>
+            <button class="card" data-item="q-diferenca"><span class="n">Cookietone, chocotone ou cookie?</span></button>
+            <button class="card" data-item="q-pronta"><span class="n">Tem pronta entrega?</span></button>
+            <button class="card" data-item="q-caixa"><span class="n">Vem embalagem de presente?</span></button>
+            <button class="card" data-item="q-conserva"><span class="n">Como guardo a torta?</span></button>
+          </div>
+          <div class="item-conteudo" data-conteudo="q-peso" hidden><div class="tabela"><table><tbody>
+            <tr><td>Cookietone</td><td>180 a 200 g</td></tr>
+            <tr><td>Chocotone inteiro</td><td>cerca de 900 g</td></tr>
+            <tr><td>Torta inteira</td><td>cerca de 1,8 kg, serve até 8 pedaços <span class="selo aberto">peso a confirmar</span></td></tr>
+            <tr><td>Fatia de torta</td><td>cerca de 200 g</td></tr>
+            <tr><td>Brownie Bite</td><td>cerca de 100 g <span class="selo aberto">peso a confirmar</span></td></tr></tbody></table></div></div>
+          <div class="item-conteudo" data-conteudo="q-diferenca" hidden><div class="resposta"><span class="t">Resposta pronta</span>O cookietone é o nosso cookie de Natal: massa de cookie com sabor de panetone e muito recheio, de 180 a 200 g 🍪🎄
+O chocotone é um panetone de verdade, com pedaços de cookie e recheio, de cerca de 900 g.</div></div>
+          <div class="item-conteudo" data-conteudo="q-pronta" hidden><div class="resposta"><span class="t">Resposta pronta</span>Siiim! Na loja temos cookietone, fatias de torta e fatia de chocotone para consumir na hora ou levar 😋 Se o sabor de cookietone que você quer não estiver pronto, assamos especialmente pra você em uns 20 minutinhos. Se quiser, me avisa antes o sabor que deixamos separado ☺️</div></div>
+          <div class="item-conteudo" data-conteudo="q-caixa" hidden><div class="tabela"><table><tbody>
+            <tr><td>Cookietone</td><td>caixinha de cookietone</td></tr>
+            <tr><td>Chocotone inteiro</td><td>caixa de chocotone</td></tr>
+            <tr><td>Torta inteira</td><td>caixa de torta</td></tr>
+            <tr><td>Brownie Bite</td><td>saquinho de brownie ou caixinha de cookietone</td></tr></tbody></table></div></div>
+          <div class="item-conteudo" data-conteudo="q-conserva" hidden><div class="resposta"><span class="t">Resposta pronta</span>A torta é gelada: guarde na geladeira até a hora de servir 🥧</div></div>
+        </div>
+      </div>
+
+      <!-- Situações da loja -->
+      <div class="item-conteudo" data-conteudo="f-loja" hidden>
+        <div class="nivel">
+          <div class="grade">
+            <button class="card" data-item="s-comprov"><span class="n">Comprovante estranho ou valor errado</span></button>
+            <button class="card" data-item="s-semprod"><span class="n">Não tem produto para a data</span></button>
+            <button class="card" data-item="s-depois14"><span class="n">Cliente quer encomendar depois do dia 14</span></button>
+            <button class="card" data-item="s-naopagou"><span class="n">Entrega sem o restante pago</span></button>
+            <button class="card" data-item="s-naoveio"><span class="n">Cliente não veio retirar</span></button>
+            <button class="card" data-item="s-bot"><span class="n">O bot não resolveu a dúvida</span></button>
+          </div>
+          <div class="item-conteudo" data-conteudo="s-comprov" hidden><p class="prosa"><strong>Não confirme o pedido.</strong> Não lance na planilha e chame o líder para conferir na conta da loja.</p></div>
+          <div class="item-conteudo" data-conteudo="s-semprod" hidden><p class="prosa"><strong>Não confirme.</strong> Fale com o líder antes de responder: ele vê se dá para incluir no próximo pedido à fábrica ou oferece outra data ou sabor ao cliente.</p></div>
+          <div class="item-conteudo" data-conteudo="s-depois14" hidden><p class="prosa">Encomenda não dá mais. Ofereça o que estiver na loja: o cliente pode vir comprar no balcão ou pedir para separar o que já tem pronto.</p></div>
+          <div class="item-conteudo" data-conteudo="s-naopagou" hidden><p class="prosa"><strong>O produto não sai da loja.</strong> Mande mensagem lembrando do restante. Só agende a saída quando o pagamento estiver conferido.</p></div>
+          <div class="item-conteudo" data-conteudo="s-naoveio" hidden><div class="aberto-box"><span class="t">Em aberto</span><ul><li>Ainda não há regra. Até sair: guarde o pedido conforme o card <strong>Armazenamento e preparo</strong>, mande uma mensagem ao cliente e avise o líder.</li></ul></div></div>
+          <div class="item-conteudo" data-conteudo="s-bot" hidden><div class="aberto-box"><span class="t">Em aberto</span><ul><li>Quando o bot não resolve, quem assume e em quanto tempo.</li></ul></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  // Abas
+  document.querySelectorAll('.aba').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.aba').forEach(x => x.setAttribute('aria-selected', x === b ? 'true' : 'false'));
+    document.querySelectorAll('.painel-aba').forEach(p => p.hidden = p.dataset.panel !== b.dataset.tab);
+  }));
+
+  // Cards recursivos: o botão abre o conteúdo do MESMO nível (.nivel mais próximo) e fecha os irmãos.
+  document.querySelectorAll('.card').forEach(b => b.addEventListener('click', () => {
+    const nivel = b.closest('.nivel');
+    const alvo = b.dataset.item;
+    const aberto = b.getAttribute('aria-expanded') === 'true';
+    nivel.querySelectorAll(':scope > .grade > .card').forEach(x => x.setAttribute('aria-expanded', 'false'));
+    nivel.querySelectorAll(':scope > .item-conteudo').forEach(c => c.hidden = aberto || c.dataset.conteudo !== alvo);
+    if (!aberto) b.setAttribute('aria-expanded', 'true');
+  }));
+  document.querySelectorAll('.card').forEach(b => b.setAttribute('aria-expanded', 'false'));
+
+  // Fluxo: clicar numa caixinha mostra o detalhe embaixo da fileira.
+  document.querySelectorAll('.fluxo-bloco').forEach(bloco => {
+    const slot = bloco.querySelector('.passo-detalhe');
+    bloco.querySelectorAll('.passo').forEach(p => p.addEventListener('click', () => {
+      const ativo = p.getAttribute('aria-pressed') === 'true';
+      bloco.querySelectorAll('.passo').forEach(x => x.setAttribute('aria-pressed', 'false'));
+      if (ativo) { slot.hidden = true; return; }
+      p.setAttribute('aria-pressed', 'true');
+      slot.innerHTML = bloco.querySelector('template[data-d="' + p.dataset.d + '"]').innerHTML;
+      slot.hidden = false;
+    }));
+  });
+</script>
+</body>
+</html>
