@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#17130D">
+<title>Rodar o sorteio de Natal — Holy Cook Paulínia</title>
+<meta name="description" content="Tela do sorteio de Natal: sorteia o Papai Noel entre os cadastrados.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%239C2B1B'/><g fill='white'><circle cx='50' cy='50' r='27'/><circle cx='40' cy='42' r='5' fill='%239C2B1B'/><circle cx='60' cy='48' r='4' fill='%239C2B1B'/><circle cx='47' cy='60' r='4.5' fill='%239C2B1B'/></g></svg>">
+<style>
+  /* Tela escura de propósito: pode ir pra uma TV na loja. */
+  :root {
+    --paper:#17130D; --surface:#211B13; --surface-2:#2A231A; --ink:#F7F2E8;
+    --ink-soft:#B3A896; --ink-faint:#7A7162; --rule:#3A3123;
+    --marca:#E8755A; --marca-ink:#17130D; --good:#74BC92; --bad:#E4907F;
+    --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 50rem; margin: 0 auto; padding: 1.75rem 1.1rem 4rem; display: flex; flex-direction: column; gap: 1.4rem; }
+
+  .voltar { font-family: var(--mono); font-size: .72rem; color: var(--ink-faint); text-decoration: none; }
+  .voltar:hover { color: var(--marca); }
+  header { display: flex; flex-direction: column; gap: .3rem; }
+  .marca { font-family: var(--mono); font-size: .7rem; letter-spacing: .3em; text-transform: uppercase; color: var(--marca); font-weight: 700; }
+  h1 { font-size: clamp(1.5rem, 4.5vw, 2.1rem); font-weight: 700; letter-spacing: -.02em; }
+
+  .placar { border: 1px solid var(--rule); border-radius: 6px; background: var(--surface); padding: .9rem 1rem; display: flex; align-items: baseline; gap: .6rem; }
+  .placar .v { font-family: var(--mono); font-size: 2rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+  .placar .s { font-size: .85rem; color: var(--ink-faint); }
+
+  .premio { text-align: center; border: 1px solid var(--rule); border-radius: 6px; background: var(--surface); padding: 2rem 1rem; }
+  .premio .chapeu { font-size: .85rem; color: var(--ink-soft); text-transform: uppercase; letter-spacing: .1em; }
+  .premio .nome { font-size: clamp(1.8rem, 6vw, 2.8rem); font-weight: 800; color: var(--marca); line-height: 1.1; margin-top: .3rem; }
+
+  button.rodar { font-family: var(--sans); font-size: 1.15rem; font-weight: 700; padding: 1.15rem 1rem; border: none; border-radius: 6px; background: var(--marca); color: var(--marca-ink); cursor: pointer; width: 100%; }
+  button.rodar:disabled { opacity: .5; cursor: not-allowed; }
+  button.rodar[hidden] { display: none; }
+
+  .rolo { background: var(--surface-2); border: 1px solid var(--rule); border-radius: 6px; padding: 2.5rem 1rem; text-align: center; font-family: var(--mono); font-size: clamp(1.3rem, 5vw, 2.2rem); font-weight: 700; color: var(--marca); min-height: 7rem; display: flex; align-items: center; justify-content: center; }
+  .rolo[hidden] { display: none; }
+
+  .ganhador { background: var(--surface); border: 1px solid var(--rule); border-left: 4px solid var(--marca); border-radius: 6px; padding: 1.3rem 1.35rem; display: flex; flex-direction: column; gap: .8rem; }
+  .ganhador[hidden] { display: none; }
+  .ganhador .topo { display: flex; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
+  .ganhador .num { font-family: var(--mono); font-size: 3rem; font-weight: 800; color: var(--marca); line-height: 1; letter-spacing: -.03em; }
+  .ganhador .nome { font-size: 1.8rem; font-weight: 700; line-height: 1.15; }
+  .ganhador .dados { font-size: .95rem; color: var(--ink-soft); }
+  .ganhador .dados b { color: var(--ink); }
+  .ganhador .acao { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; }
+  button.avisar { font-family: var(--sans); font-size: .92rem; font-weight: 600; padding: .6rem 1rem; border: 1px solid var(--marca); border-radius: 5px; background: transparent; color: var(--marca); cursor: pointer; }
+  button.avisar:disabled { opacity: .45; cursor: default; }
+  .selo { font-size: .88rem; color: var(--ink-soft); }
+  .selo.ok { color: var(--good); font-weight: 600; }
+  .selo.ruim { color: var(--bad); }
+  .selo a { color: var(--marca); }
+
+  .refazer { font-family: var(--mono); font-size: .72rem; color: var(--ink-faint); background: none; border: none; cursor: pointer; text-decoration: underline; align-self: flex-start; padding: 0; }
+  .refazer[hidden] { display: none; }
+  .refazer:hover { color: var(--bad); }
+
+  .recado { font-size: .88rem; color: var(--ink-soft); background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: .8rem 1rem; }
+  .recado[hidden] { display: none; }
+  .recado.ruim { color: var(--bad); border-color: var(--bad); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <a class="voltar" href="../">&larr; Sorteio de Natal</a>
+
+  <header>
+    <div class="marca">Holy Cook &middot; Paulínia</div>
+    <h1>Rodar o sorteio de Natal</h1>
+  </header>
+
+  <div class="placar"><span class="v" id="vTotal">—</span><span class="s">participando</span></div>
+
+  <div class="premio">
+    <div class="chapeu">Prêmio</div>
+    <div class="nome">Papai Noel de decoração</div>
+  </div>
+
+  <button class="rodar" id="rodar">Sortear o Papai Noel</button>
+  <div class="rolo" id="rolo" hidden></div>
+
+  <div class="ganhador" id="ganhador" hidden>
+    <div class="topo"><span class="num" id="gNum"></span><span class="nome" id="gNome"></span></div>
+    <div class="dados">WhatsApp: <b id="gZap"></b></div>
+    <div class="acao">
+      <button class="avisar" id="avisar">Avisar no WhatsApp</button>
+      <span class="selo" id="selo"></span>
+    </div>
+  </div>
+
+  <button class="refazer" id="refazer" hidden>sortear de novo</button>
+  <div class="recado" id="recado" hidden></div>
+
+</div>
+
+<script>
+const API = "https://sistemahc.vercel.app/api/sorteio/natal";
+const H = { "Content-Type": "application/json" };
+
+let nomes = [];
+let whatsappAtivo = false;
+let atual = null;   // o ganhador na tela
+
+const $ = id => document.getElementById(id);
+
+function recado(msg, ruim) {
+  $("recado").textContent = msg;
+  $("recado").className = "recado" + (ruim ? " ruim" : "");
+  $("recado").hidden = !msg;
+}
+
+/* Enquanto o WhatsApp do sorteio estiver desligado, o botão fica visível mas
+   apagado, com o caminho do aviso na mão. */
+function prepararAviso(g) {
+  const bt = $("avisar"), selo = $("selo");
+  selo.className = "selo";
+  if (g.avisado_em) {
+    bt.disabled = true; bt.textContent = "Já avisado";
+    selo.className = "selo ok"; selo.textContent = "✓ avisado";
+  } else if (!whatsappAtivo) {
+    bt.disabled = true; bt.textContent = "Avisar no WhatsApp";
+    selo.innerHTML = 'Aviso automático desligado por enquanto — avise pela <a href="../participantes/">lista de participantes</a>.';
+  } else {
+    bt.disabled = false; bt.textContent = "Avisar no WhatsApp";
+    selo.textContent = "";
+  }
+}
+
+function mostrarGanhador(g) {
+  atual = g;
+  $("gNum").textContent = String(g.numero).padStart(3, "0");
+  $("gNome").textContent = g.nome;
+  $("gZap").textContent = "••••-" + g.whatsapp_final;
+  prepararAviso(g);
+  $("ganhador").hidden = false;
+  $("rodar").hidden = true;
+  $("refazer").hidden = false;
+}
+
+async function carregar() {
+  const res = await fetch(`${API}/lista`);
+  const d = await res.json();
+  const lista = d.participantes || [];
+  whatsappAtivo = !!d.whatsappAtivo;
+  nomes = lista.map(p => p.nome);
+  $("vTotal").textContent = lista.length;
+
+  // Recarregou a página depois do sorteio: mostra quem já ganhou.
+  const g = lista.find(p => p.premio === "papai-noel");
+  if (g) mostrarGanhador({ id: g.id, numero: g.numero, nome: g.nome, whatsapp_final: String(g.whatsapp).slice(-4), avisado_em: g.avisado_em });
+}
+
+function girar(ms) {
+  const rolo = $("rolo");
+  rolo.hidden = false;
+  return new Promise(resolve => {
+    const fim = Date.now() + ms;
+    const t = setInterval(() => {
+      rolo.textContent = nomes.length ? nomes[Math.floor(Math.random() * nomes.length)] : "sorteando...";
+      if (Date.now() >= fim) { clearInterval(t); resolve(); }
+    }, 70);
+  });
+}
+
+async function sortear(refazer) {
+  recado("");
+  $("rodar").disabled = true;
+  $("ganhador").hidden = true;
+  const rolando = girar(3000);
+  try {
+    const res = await fetch(`${API}/sortear`, { method: "POST", headers: H, body: JSON.stringify({ refazer: !!refazer }) });
+    const d = await res.json();
+    await rolando;
+    $("rolo").hidden = true;
+    $("rodar").disabled = false;
+    if (!res.ok) return recado(d.erro || "Não deu pra sortear.", true);
+
+    mostrarGanhador(d.ganhadores[0]);
+    if (d.jaSorteado) recado("O Papai Noel já tinha sido sorteado — este é o ganhador que já estava valendo.");
+    if (d.avisadosAntes > 0) recado("Atenção: o ganhador anterior já tinha sido avisado no WhatsApp.");
+  } catch {
+    await rolando;
+    $("rolo").hidden = true;
+    $("rodar").disabled = false;
+    recado("Sem conexão.", true);
+  }
+}
+
+$("rodar").addEventListener("click", () => sortear(false));
+
+$("refazer").addEventListener("click", () => {
+  if (!confirm("Sortear o Papai Noel de novo? O ganhador atual volta pro bolo.")) return;
+  $("refazer").hidden = true;
+  $("rodar").hidden = false;
+  sortear(true);
+});
+
+$("avisar").addEventListener("click", async () => {
+  if (!atual) return;
+  const bt = $("avisar"), selo = $("selo");
+  bt.disabled = true; bt.textContent = "Enviando...";
+  try {
+    const res = await fetch(`${API}/notificar`, { method: "POST", headers: H, body: JSON.stringify({ id: atual.id }) });
+    const d = await res.json();
+    if (res.ok && (d.avisado || d.jaAvisado)) {
+      bt.textContent = "Já avisado";
+      selo.className = "selo ok"; selo.textContent = "✓ avisado";
+    } else {
+      bt.disabled = false; bt.textContent = "Avisar no WhatsApp";
+      selo.className = "selo ruim"; selo.textContent = d.erro || "não enviou";
+    }
+  } catch {
+    bt.disabled = false; bt.textContent = "Avisar no WhatsApp";
+    selo.className = "selo ruim"; selo.textContent = "sem conexão";
+  }
+});
+
+carregar().catch(() => recado("Não consegui carregar os participantes.", true));
+</script>
+</body>
+</html>
